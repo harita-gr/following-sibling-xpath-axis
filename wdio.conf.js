@@ -3,10 +3,33 @@ export const config = {
   specs: ["./test/specs/**/*.js"],
   exclude: [],
   maxInstances: 10,
+  user: process.env.LT_USERNAME,
+  key: process.env.LT_ACCESS_KEY,
+  logFile: "./logDir/api.log",
+  product: "appAutomation",
+  services: [
+    [
+      "lambdatest",
+      {
+        tunnel: true,
+      },
+    ],
+  ],
 
   capabilities: [
     {
-      browserName: "chrome",
+      browserName: "Chrome",
+      browserVersion: "dev",
+      "LT:Options": {
+        username: process.env.LT_USERNAME,
+        accessKey: process.env.LT_ACCESS_KEY,
+        platformName: "Windows 10",
+        project: "Following Sibling XPath Axis Demo",
+        build: "Build 1",
+        name: "Pagniation Test",
+        w3c: true,
+        plugin: "node_js-webdriverio",
+      },
     },
   ],
 
